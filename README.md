@@ -84,19 +84,62 @@ This notebook covers:
 This notebook is the reference for the final statistical
 analyses and reported findings.
 
-### 3. Results and Supplementary Tables
+### 3. Results
 
-- `Group22_results_tables.xlsx` – Statistical results and
-  supplementary tables referenced in the report, including
-  Tables B1, B2, C1–C2, D3–D5, F1–F2b, G2 and H1–H5.
+- `Group22_results_tables.xlsx` – Statistical results tables.
 
 - `F3_forest_plot_by_category.png` – Within-category incidence
   rate ratios from the pooled interaction model, with 95%
   confidence intervals (Figure F3).
 
-The supplementary tables provide additional statistical results,
-model diagnostics, cross-category comparisons, hand-coding
-summaries and AI validation results referenced in the report.
+The B2 flagged-review checks are provided as six separate CSV
+files and are not included in the Excel workbook.
+
+### 4. Supplementary Research Files
+
+#### B2 – Flagged-review checks
+
+The following six CSV files contain 20 flagged reviews per
+feature per category for the inspection of recommendation
+and absolutist expressions:
+
+- `B2_All_Beauty_absolutist_rate_20_flagged.csv`
+- `B2_All_Beauty_recommendation_rate_20_flagged.csv`
+- `B2_Office_Products_absolutist_rate_20_flagged.csv`
+- `B2_Office_Products_recommendation_rate_20_flagged.csv`
+- `B2_Video_Games_absolutist_rate_20_flagged.csv`
+- `B2_Video_Games_recommendation_rate_20_flagged.csv`
+
+These files support the manual inspection of the two
+text-based features discussed in the report.
+
+#### Section G – Hand-coding
+
+- `G_handcoding_All_Beauty.csv`
+- `G_handcoding_Office_Products.csv`
+- `G_handcoding_Video_Games.csv`
+
+These files document the hand-coding exercise involving
+30 pilot reviews per category, classified as search,
+experience, mixed or neither.
+
+The hand-coding exercise supports the assessment of the
+provisional product-type classifications discussed in
+the report.
+
+#### Section H – AI coding and validation
+
+- `H_validation_30.csv` – Human annotations for the
+  30-review validation sample.
+
+- `H_ai_coding_raw.csv` – Raw AI coding outputs for the
+  supplementary review breadth and depth analysis.
+
+- `H_AI_record.txt` – Documentation of AI use in the
+  supplementary coding analysis.
+
+The AI coding analysis is supplementary. AI-coded variables
+were not included in the main statistical models.
 
 ## How to Reproduce
 
@@ -111,18 +154,24 @@ summaries and AI validation results referenced in the report.
 
    `My Drive/reviews_project/`
 
-3. To reproduce Sections G and H, ensure that the following
-   additional CSV files are available in:
+3. Download the supplementary research files from this
+   repository and place them in the following directory:
 
    `My Drive/reviews_project/results/`
 
-   - `G_handcoding_*.csv` – Completed hand-coding files for Section G.
-   - `H_validation_30.csv` – Human validation sample for Section H.
-   - `H_ai_coding_raw.csv` – Raw AI coding outputs for Section H.
+   These include:
 
-   The wildcard `*` represents the relevant category names.
-   Completed human annotations are required to reproduce
-   the reported hand-coding results.
+   - `B2_*_20_flagged.csv` – Six flagged-review inspection files.
+   - `G_handcoding_*.csv` – Three category-specific hand-coding files.
+   - `H_validation_30.csv` – Human validation sample.
+   - `H_ai_coding_raw.csv` – Raw AI coding outputs.
+   - `H_AI_record.txt` – AI usage documentation.
+
+   The wildcard `*` represents the relevant category or
+   feature names.
+
+   The hand-coding and validation CSV files are required
+   to reproduce the corresponding analyses in Sections G and H.
 
 4. Running the Gemini API calls in Section H requires a Gemini
    API key stored as a Google Colab secret.
@@ -143,27 +192,27 @@ My Drive/
     ├── [pilot CSV files]
     ├── Warriner_VAD_Lexicon.xlsx
     └── results/
+        ├── B2_*_20_flagged.csv
         ├── G_handcoding_*.csv
         ├── H_validation_30.csv
-        └── H_ai_coding_raw.csv
+        ├── H_ai_coding_raw.csv
+        └── H_AI_record.txt
 ```
 
 ## Data and Access Notes
 
-The original Amazon review datasets, sampled CSV files,
-feature CSV files and the Warriner VAD Lexicon are not
-included in this repository due to data licensing and
-access considerations.
+The original Amazon review datasets, full category-level
+review samples, feature datasets and the Warriner VAD Lexicon
+are not included in this repository due to data licensing
+and access considerations.
 
-The supplementary statistical results, hand-coding summaries
-and AI validation results referenced in the report are
-provided in `Group22_results_tables.xlsx`.
+The large `*_features_final.csv` files and
+`H_coding_sample.csv` are not included in this repository.
 
-Underlying hand-coding and validation files may contain
-original review text and are not distributed through the
-public repository. Access to the completed input files is
-required to reproduce the corresponding analyses in
-Sections G and H.
+Selected supplementary files supporting the B2 flagged-review
+checks, Section G hand-coding and Section H AI coding and
+validation analyses are provided to support research
+transparency and reproducibility.
 
 The Gemini API key is not included in this repository.
 Users must provide their own API key when running the
@@ -174,8 +223,3 @@ for reproducing the review samples. The integrated group
 notebook documents the final modelling specifications
 and analytical procedures used to produce the reported
 findings.
-
-
-
-
-
