@@ -1,0 +1,40 @@
+Tool: Google Gemini API (gemini-3.5-flash-lite)
+Date: 2026-12-15
+Settings: temperature 0, JSON output, 10 reviews per call, reviews cut to 1500 words
+Sample: 150 reviews with and 150 without helpful votes per category, shuffled, coded blind (vote counts never sent)
+API calls this run: 0
+
+PROMPT TEMPLATE:
+You are coding Amazon product reviews for a research project. Use only what is written in each review. Do not guess.
+
+CODEBOOK (topic codes):
+{codebook}
+
+For EACH review return an object with:
+- "id": the review id given
+- "topics": a list of the codes of every topic the review mentions (an empty list if none)
+- "depth": an integer from 1 to 5 for how specific and detailed the review is:
+    1 = vague praise or complaint with no detail ("Great product")
+    3 = one or two concrete details
+    5 = several concrete details: measurements, situations of use, what happened and why
+- "usage_over_time": 1 if the reviewer reports using the product over days, weeks, months or years, otherwise 0
+- "comparison": 1 if it compares with another product, brand or an earlier version, otherwise 0
+- "advice": 1 if it gives practical advice or tips to other buyers, otherwise 0
+
+Return ONLY a JSON array with one object per review, in the same order as the reviews.
+
+REVIEWS:
+{reviews}
+
+CODEBOOK:
+P = Performance: whether it works, does the job, is effective
+D = Durability and build quality: how well made it is, how it holds up over time
+F = Fit, size, compatibility and specifications: size, dimensions, compatibility, match with the description
+E = Ease of use: setting up, assembling, using, instructions
+V = Value and price: worth the money, price comparisons
+R = Receipt and condition: delivery, packaging, damage, missing parts
+L = Look and design: appearance, colour, style
+S = Seller, warranty, returns, customer service
+U = Usage context: where, how or for whom it is used, including gifts
+X = Sensory experience: scent, texture, feel on skin, sound, taste
+J = Enjoyment and content: fun, gameplay, story, entertainment value
